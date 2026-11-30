@@ -115,7 +115,7 @@ const Accounts = {
       .join('');
   },
 
-  /** Perbarui chip dan tabel */
+  /* Perbarui chip dan tabel */
   refreshList() {
     const chips = $('#acchips');
     const table = $('#actable');
@@ -181,7 +181,7 @@ const Accounts = {
     UI.form(title, ACCOUNT_FIELDS[role], this.formValues(db, role, id), data => this.save(role, id, data));
   },
 
-  /** Simpan form akun */
+  /* Simpan form akun */
   save(role, id, data) {
     const db = Store.load();
     const own = id ? byId(db.users, id) : null;
@@ -259,7 +259,7 @@ const Accounts = {
    ========================================================================== */
 
 const Courses = {
-  /** Form tambah / edit kursus */
+  /* Form tambah / edit kursus */
   edit(id) {
     const db = Store.load();
     const current = id ? byId(db.courses, id) : { icon: 'book' };

@@ -55,7 +55,7 @@ const Carousel = (() => {
         el.innerHTML = '<p class="empty">Belum ada data.</p>';
         return;
       }
-      /* Tampilkan semua kartu tanpa bergeser */
+      /* Tampilkan semua kartu*/
       if (pages > 1 && reducedMotion() && !manual) {
         el.innerHTML = `<div class="cz-page" style="--cols:${cols}">${items.join('')}</div>`;
         return;
