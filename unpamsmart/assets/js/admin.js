@@ -181,7 +181,7 @@ const Accounts = {
     UI.form(title, ACCOUNT_FIELDS[role], this.formValues(db, role, id), data => this.save(role, id, data));
   },
 
-  /** Simpan form akun. Mengembalikan false bila ada kesalahan (modal tetap terbuka). */
+  /** Simpan form akun */
   save(role, id, data) {
     const db = Store.load();
     const own = id ? byId(db.users, id) : null;
@@ -198,7 +198,7 @@ const Accounts = {
     const account = { username, password: data.password, name: data.name };
 
     if (role === 'guru') {
-      /* Profil guru disimpan di teachers, akun login di users */
+      /* Profil guru disimpan di teachers */
       const { username: _u, password: _p, ...profile } = data;
       const teacherId = own ? own.teacherId : Store.uid('g');
       const teacher = byId(db.teachers, teacherId);
@@ -259,7 +259,7 @@ const Accounts = {
    ========================================================================== */
 
 const Courses = {
-  /** Form tambah / edit kursus. Gambar disimpan ke folder img/katalog. */
+  /** Form tambah / edit kursus */
   edit(id) {
     const db = Store.load();
     const current = id ? byId(db.courses, id) : { icon: 'book' };
@@ -268,7 +268,7 @@ const Courses = {
     let icon = current.icon || 'book'; /* ikon terpilih */
     let picked = null; /* file gambar baru yang dipilih (belum disimpan) */
     let previewUrl = '';
-    const locked = !!Site.src(current); /* sudah memakai gambar: ikon tidak bisa dipakai */
+    const locked = !!Site.src(current); /* sudah Pakai gambar, ikon tidak bisa dipakai */
 
     const input = (name, label, type = 'text') =>
       `<label class="fl">${label}<input name="${name}" type="${type}" value="${esc(current[name] ?? '')}" required></label>`;
@@ -405,7 +405,7 @@ const Courses = {
       data.price = +data.price;
       data.icon = icon;
 
-      /* Gambar baru -> simpan ke folder img/katalog, nama file dicatat di data kursus */
+      /* Gambar baru */
       let saved = null;
       const oldFile = current.imgFile;
       if (picked) {
@@ -425,7 +425,7 @@ const Courses = {
       if (id) {
         const course = byId(db.courses, id);
         Object.assign(course, data);
-        if (picked) delete course.img; /* data lama (disimpan di browser) diganti file di folder */
+        if (picked) delete course.img; /* data lama diganti file di folder */
       } else {
         db.courses.push({ id: courseId, status: 'Aktif', ...data });
       }
@@ -770,7 +770,7 @@ const AdminViews = {
       .reverse()
       .map(p => [p.id, Store.name(db, p.studentId), nameOf(db.courses, p.courseId), Store.rp(p.amount), UI.badge(p.status)]);
 
-    /* Jumlah akun yang ditampilkan di dashboard */
+    /* Tampilan di dashboard */
     view.innerHTML =
       UI.stats([
         { icon: 'student', label: 'Siswa Terdaftar', value: db.users.filter(u => u.role === 'siswa').length, href: '#akun', onclick: "Accounts.setFilter('siswa')" },
