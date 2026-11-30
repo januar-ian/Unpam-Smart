@@ -268,7 +268,7 @@ const Courses = {
     let icon = current.icon || 'book'; /* ikon terpilih */
     let picked = null; /* file gambar baru yang dipilih (belum disimpan) */
     let previewUrl = '';
-    const locked = !!Site.src(current); /* sudah Pakai gambar, ikon tidak bisa dipakai */
+    const locked = !!Site.src(current); /* sudah pakai gambar, ikon tidak bisa dipakai */
 
     const input = (name, label, type = 'text') =>
       `<label class="fl">${label}<input name="${name}" type="${type}" value="${esc(current[name] ?? '')}" required></label>`;
